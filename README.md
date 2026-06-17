@@ -3,7 +3,9 @@
 A complete data engineering pipeline and Streamlit-based operations dashboard for multiplayer game telemetry ingestion, anomaly detection, cheater removal, and fair matchmaking.
 
 > [!TIP]
-> **New to the codebase?** Check out the [Developer Onboarding & Reference Guide](file:///c:/Users/Mayoo/Downloads/Game_dev_assignment/docs/developer_guide.md) for a comprehensive deep dive into the directory map, data flow lifecycle, anti-cheat calculations, and testing conventions.
+> **New to the project?** Choose your guide:
+> * **[Beginner's Phase-by-Phase Guide](file:///c:/Users/Mayoo/Downloads/Game_dev_assignment/all_phases.md)**: Perfect if you don't know code! Explains every single file and mathematical flow in plain English with diagrams.
+> * **[Developer Onboarding Guide](file:///c:/Users/Mayoo/Downloads/Game_dev_assignment/docs/developer_guide.md)**: Technical reference detailing codebase architectures, package structures, and command instructions.
 
 ---
 
