@@ -1,0 +1,32 @@
+{
+    "overall_status": "PASS",
+    "scanned_third_party_imports": [
+        "numpy",
+        "pandas",
+        "pytest",
+        "sklearn",
+        "sqlalchemy",
+        "streamlit"
+    ],
+    "requirements_file_declared": [
+        "numpy",
+        "pandas",
+        "psycopg2",
+        "pytest",
+        "sklearn",
+        "sqlalchemy",
+        "streamlit"
+    ],
+    "missing_declarations_in_requirements": [],
+    "package_installation_verification": {
+        "sklearn": "INSTALLED",
+        "pytest": "INSTALLED",
+        "pandas": "INSTALLED",
+        "numpy": "INSTALLED",
+        "streamlit": "INSTALLED",
+        "psycopg2": "INSTALLED",
+        "sqlalchemy": "INSTALLED"
+    },
+    "uninstalled_packages_in_env": [],
+    "streamlit_available": "AVAILABLE"
+}

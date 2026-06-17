@@ -1,0 +1,99 @@
+/* Premium Dark Glassmorphism Styling System for GameOps Dashboard */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+/* Global font overrides */
+html, body, [class*="css"] {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphic Cards */
+.kpi-card {
+    background: rgba(31, 41, 55, 0.4) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+    transition: all 0.3s ease-in-out !important;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+.kpi-title {
+    font-size: 14px !important;
+    color: #9ca3af !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    margin-bottom: 8px !important;
+    font-weight: 600 !important;
+}
+
+.kpi-value {
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    line-height: 1 !important;
+}
+
+.kpi-subtitle {
+    font-size: 12px !important;
+    color: #4b5563 !important;
+    margin-top: 6px !important;
+}
+
+/* Colorful Page Header Gradients */
+.header-container {
+    padding: 30px !important;
+    border-radius: 16px !important;
+    margin-bottom: 30px !important;
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2) !important;
+    color: #ffffff !important;
+}
+
+.header-overview {
+    background: linear-gradient(90deg, #6366f1, #a855f7) !important;
+}
+
+.header-anti-cheat {
+    background: linear-gradient(90deg, #f43f5e, #fb7185) !important;
+}
+
+.header-leaderboards {
+    background: linear-gradient(90deg, #eab308, #facc15) !important;
+}
+
+.header-matchmaking {
+    background: linear-gradient(90deg, #0ea5e9, #2dd4bf) !important;
+}
+
+.header-system-health {
+    background: linear-gradient(90deg, #10b981, #34d399) !important;
+}
+
+.header-reports {
+    background: linear-gradient(90deg, #6b7280, #9ca3af) !important;
+}
+
+.header-title {
+    font-size: 36px !important;
+    font-weight: 700 !important;
+    margin: 0 0 8px 0 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.header-subtitle {
+    font-size: 16px !important;
+    opacity: 0.9 !important;
+    margin: 0 !important;
+    font-weight: 300 !important;
+}
+
+/* Hide Default Streamlit Style Elements */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}

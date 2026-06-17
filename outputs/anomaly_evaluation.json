@@ -1,0 +1,13 @@
+{
+    "total_records": 100000,
+    "total_injected_anomalies": 5000,
+    "total_detected_anomalies": 5000,
+    "true_positives": 5000,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 95000,
+    "precision": 1.0,
+    "recall": 1.0,
+    "detection_rate": 1.0,
+    "f1_score": 1.0
+}

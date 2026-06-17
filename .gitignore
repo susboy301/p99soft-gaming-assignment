@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+ENV/
+env/
+
+# Databases and log files
+gameops.db
+*.db
+*.log
+
+# Large generated telemetry CSV files (keep verification JSON/MD reports, ignore large datasets)
+outputs/*.csv
+outputs/demo/*.csv
+
+# IDE configurations and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

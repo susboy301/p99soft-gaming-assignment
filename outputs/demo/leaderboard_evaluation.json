@@ -1,0 +1,119 @@
+{
+    "unfiltered_top_10": [
+        {
+            "player_id": "P00347",
+            "rank": 1,
+            "leaderboard_score": 33670.66666666667
+        },
+        {
+            "player_id": "P00449",
+            "rank": 2,
+            "leaderboard_score": 31747.0
+        },
+        {
+            "player_id": "P00208",
+            "rank": 3,
+            "leaderboard_score": 24275.4
+        },
+        {
+            "player_id": "P00172",
+            "rank": 4,
+            "leaderboard_score": 23593.6
+        },
+        {
+            "player_id": "P00040",
+            "rank": 5,
+            "leaderboard_score": 21078.0
+        },
+        {
+            "player_id": "P00406",
+            "rank": 6,
+            "leaderboard_score": 20439.333333333332
+        },
+        {
+            "player_id": "P00007",
+            "rank": 7,
+            "leaderboard_score": 20296.285714285717
+        },
+        {
+            "player_id": "P00381",
+            "rank": 8,
+            "leaderboard_score": 20014.5
+        },
+        {
+            "player_id": "P00194",
+            "rank": 9,
+            "leaderboard_score": 19824.285714285714
+        },
+        {
+            "player_id": "P00100",
+            "rank": 10,
+            "leaderboard_score": 17168.0
+        }
+    ],
+    "filtered_top_10": [
+        {
+            "player_id": "P00477",
+            "rank": 1,
+            "leaderboard_score": 5991.25
+        },
+        {
+            "player_id": "P00348",
+            "rank": 2,
+            "leaderboard_score": 5841.4
+        },
+        {
+            "player_id": "P00180",
+            "rank": 3,
+            "leaderboard_score": 5803.857142857142
+        },
+        {
+            "player_id": "P00334",
+            "rank": 4,
+            "leaderboard_score": 5604.1
+        },
+        {
+            "player_id": "P00164",
+            "rank": 5,
+            "leaderboard_score": 5584.166666666667
+        },
+        {
+            "player_id": "P00285",
+            "rank": 6,
+            "leaderboard_score": 5463.2
+        },
+        {
+            "player_id": "P00474",
+            "rank": 7,
+            "leaderboard_score": 5439.125
+        },
+        {
+            "player_id": "P00196",
+            "rank": 8,
+            "leaderboard_score": 5421.666666666666
+        },
+        {
+            "player_id": "P00383",
+            "rank": 9,
+            "leaderboard_score": 5409.0
+        },
+        {
+            "player_id": "P00269",
+            "rank": 10,
+            "leaderboard_score": 5393.666666666666
+        }
+    ],
+    "removed_suspicious_players": [
+        "P00347",
+        "P00449",
+        "P00208",
+        "P00172",
+        "P00040",
+        "P00406",
+        "P00007",
+        "P00381",
+        "P00194",
+        "P00100"
+    ],
+    "total_removed_from_top_10": 10
+}

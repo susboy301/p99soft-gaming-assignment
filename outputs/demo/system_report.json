@@ -1,0 +1,17 @@
+{
+    "execution_metrics": {
+        "module_1_seconds": 0.0535,
+        "module_2_seconds": 0.3518,
+        "module_3_seconds": 0.1309,
+        "module_4_seconds": 0.1414,
+        "total_seconds": 0.6776
+    },
+    "database_persistence_metrics": {
+        "database_status": "CONNECTED",
+        "players_saved": 500,
+        "matches_saved": 4750,
+        "anomaly_results_saved": 5000,
+        "leaderboard_rows_saved": 452,
+        "matchmaking_groups_saved": 90
+    }
+}

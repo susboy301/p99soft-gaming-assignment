@@ -1,0 +1,80 @@
+[
+    {
+        "policy_name": "Policy A (Current)",
+        "true_positives": 2841,
+        "false_positives": 0,
+        "true_negatives": 95000,
+        "false_negatives": 2159,
+        "precision": 1.0,
+        "recall": 0.5682,
+        "f1_score": 0.7247,
+        "total_flagged": 2841,
+        "flag_rate_percentage": 2.841,
+        "estimated_manual_reviews": 2453
+    },
+    {
+        "policy_name": "Policy B (Single Rule)",
+        "true_positives": 5000,
+        "false_positives": 0,
+        "true_negatives": 95000,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "total_flagged": 5000,
+        "flag_rate_percentage": 5.0,
+        "estimated_manual_reviews": 3924
+    },
+    {
+        "policy_name": "Policy C (Critical Rules)",
+        "true_positives": 4241,
+        "false_positives": 0,
+        "true_negatives": 95000,
+        "false_negatives": 759,
+        "precision": 1.0,
+        "recall": 0.8482,
+        "f1_score": 0.9179,
+        "total_flagged": 4241,
+        "flag_rate_percentage": 4.241,
+        "estimated_manual_reviews": 3432
+    },
+    {
+        "policy_name": "Policy D (Critical + High)",
+        "true_positives": 4941,
+        "false_positives": 0,
+        "true_negatives": 95000,
+        "false_negatives": 59,
+        "precision": 1.0,
+        "recall": 0.9882,
+        "f1_score": 0.9941,
+        "total_flagged": 4941,
+        "flag_rate_percentage": 4.941,
+        "estimated_manual_reviews": 3894
+    },
+    {
+        "policy_name": "Policy E (Risk Based)",
+        "true_positives": 5000,
+        "false_positives": 0,
+        "true_negatives": 95000,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "total_flagged": 5000,
+        "flag_rate_percentage": 5.0,
+        "estimated_manual_reviews": 3924
+    },
+    {
+        "policy_name": "Policy F (Hybrid Candidate)",
+        "true_positives": 4241,
+        "false_positives": 0,
+        "true_negatives": 95000,
+        "false_negatives": 759,
+        "precision": 1.0,
+        "recall": 0.8482,
+        "f1_score": 0.9179,
+        "total_flagged": 4241,
+        "flag_rate_percentage": 4.241,
+        "estimated_manual_reviews": 3432
+    }
+]

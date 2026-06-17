@@ -1,0 +1,37 @@
+{
+    "timestamp": "2026-06-17T04:20:05.603907+00:00",
+    "discrepancy_analysis": {
+        "is_defect": true,
+        "reason": "The discrepancy is a DEFECT in the design of the validation harness (run_full_system.py). Specifically, in run_full_system.py, the unfiltered leaderboard was built using clean_df as the first argument, rather than processed_df. Since clean_df has already had all suspicious matches removed by the anomaly detector, any cheater matches were already filtered out from BOTH standings. Therefore, comparing filtered vs unfiltered on clean_df showed 0 cheaters in the Top 10 for both, resulting in removed_suspicious_players = []. To fix this, the unfiltered leaderboard must be built using processed_df, representing the true state of the game without anti-cheat.",
+        "data_lineage": {
+            "leaderboard_evaluation_py": {
+                "inputs": [
+                    "global_leaderboard_unfiltered (from run_full_system.py)",
+                    "global_leaderboard_filtered (from run_full_system.py)"
+                ],
+                "methodology": "Compares global Top 10 standings with repeat offender player exclusions (filtered) vs without player exclusions (unfiltered) on the SAME match set.",
+                "code_path": "experiments/run_full_system.py -> experiments/leaderboard_evaluation.py"
+            },
+            "policy_impact_analysis_py": {
+                "inputs": [
+                    "clean_matches.csv",
+                    "suspicious_matches.csv",
+                    "player_risk.csv",
+                    "global_leaderboard.csv",
+                    "match_groups.csv"
+                ],
+                "methodology": "Reconstructs full dataset from active outputs (Policy A), then simulates Policy B classification and compares standings before/after.",
+                "code_path": "experiments/policy_impact_analysis.py"
+            }
+        },
+        "comparison_methodology": {
+            "before_fix": "unfiltered = build(clean_df, player_risk_df=None), filtered = build(clean_df, player_risk_df=risk_df)",
+            "after_fix": "unfiltered = build(processed_df, player_risk_df=None), filtered = build(clean_df, player_risk_df=risk_df)"
+        }
+    },
+    "recommended_fix": {
+        "file": "experiments/run_full_system.py",
+        "target_line": "unfiltered_results = leaderboard_service.build(clean_df, player_risk_df=None)",
+        "correction": "unfiltered_results = leaderboard_service.build(processed_df, player_risk_df=None)"
+    }
+}

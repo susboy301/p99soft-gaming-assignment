@@ -1,0 +1,10 @@
+{
+    "groups_created": 90,
+    "matched_players": 450,
+    "unmatched_players": 50,
+    "total_pool_players": 500,
+    "match_rate": 0.9,
+    "average_group_variance": 8055.797460589849,
+    "maximum_group_variance": 156207.65408935936,
+    "minimum_group_variance": 21.61489362447103
+}

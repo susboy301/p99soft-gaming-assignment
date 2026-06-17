@@ -1,0 +1,7 @@
+{
+    "recommended_policy": "Policy B (Single Rule)",
+    "expected_precision": 1.0,
+    "expected_recall": 1.0,
+    "expected_f1": 1.0,
+    "reasoning": "Policy 'Policy B (Single Rule)' is recommended because it achieves the best balance of detection coverage and precision (F1 Score: 1.0000). Compared to the current policy, it improves recall by +43.18% while incurring +0 additional false positives. Operational moderator review workload is estimated at 3924 unique players flagged out of 100,000 matches."
+}

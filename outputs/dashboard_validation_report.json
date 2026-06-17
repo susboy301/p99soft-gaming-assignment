@@ -1,0 +1,21 @@
+{
+    "overall_status": "PASS",
+    "pages_verified": 6,
+    "kpis_verified": 18,
+    "charts_verified": 5,
+    "filters_verified": 3,
+    "service_methods_verified": 27,
+    "smoke_test_status": "PASS",
+    "render_test_status": "PASS",
+    "filter_validation": {
+        "leaderboard_region_filter": "PASS",
+        "player_search_filter": "PASS",
+        "matchmaking_tier_filter": "PASS"
+    },
+    "data_freshness": {
+        "data_freshness_check": "PASS",
+        "stale_artifacts": [],
+        "pipeline_run_consistent": true
+    },
+    "mismatches": []
+}

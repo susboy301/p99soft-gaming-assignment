@@ -1,0 +1,13 @@
+{
+    "overall_status": "PASS",
+    "pages_tested": 6,
+    "page_render_status": {
+        "Dashboard": "PASS",
+        "Anomaly": "PASS",
+        "Leaderboards": "PASS",
+        "Matchmaking": "PASS",
+        "System_Health": "PASS",
+        "Reports": "PASS"
+    },
+    "render_exceptions": []
+}

@@ -1,0 +1,50 @@
+{
+    "anomaly_classification_impact": {
+        "policy_a": {
+            "suspicious_matches": 5000,
+            "suspicious_players": 3924,
+            "repeat_offenders": 910
+        },
+        "policy_b": {
+            "suspicious_matches": 5000,
+            "suspicious_players": 3924,
+            "repeat_offenders": 910
+        }
+    },
+    "leaderboard_impact": {
+        "leaderboard_players_removed": 910,
+        "leaderboard_size_difference": 0,
+        "top10_before": [
+            "P04486",
+            "P01484",
+            "P00572",
+            "P08962",
+            "P00325",
+            "P01154",
+            "P09398",
+            "P02161",
+            "P07803",
+            "P08750"
+        ],
+        "top10_after": [
+            "P04486",
+            "P01484",
+            "P00572",
+            "P08962",
+            "P00325",
+            "P01154",
+            "P09398",
+            "P02161",
+            "P07803",
+            "P08750"
+        ],
+        "top10_changes": []
+    },
+    "matchmaking_impact": {
+        "matchmaking_pool_before": 10000,
+        "matchmaking_pool_after": 10000,
+        "pool_reduction_percentage": 0.0,
+        "groups_before": 1988,
+        "groups_after": 1988
+    }
+}

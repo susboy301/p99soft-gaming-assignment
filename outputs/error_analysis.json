@@ -1,0 +1,62 @@
+{
+    "total_false_negatives": 0,
+    "total_false_positives": 0,
+    "false_negatives_by_category": {
+        "score_threshold": {
+            "injected_count": 759,
+            "missed_count": 0,
+            "detected_count": 759,
+            "miss_rate_percentage": 0.0,
+            "detection_rate_percentage": 100.0
+        },
+        "kill_count": {
+            "injected_count": 706,
+            "missed_count": 0,
+            "detected_count": 706,
+            "miss_rate_percentage": 0.0,
+            "detection_rate_percentage": 100.0
+        },
+        "kill_rate": {
+            "injected_count": 718,
+            "missed_count": 0,
+            "detected_count": 718,
+            "miss_rate_percentage": 0.0,
+            "detection_rate_percentage": 100.0
+        },
+        "score_rate": {
+            "injected_count": 682,
+            "missed_count": 0,
+            "detected_count": 682,
+            "miss_rate_percentage": 0.0,
+            "detection_rate_percentage": 100.0
+        },
+        "perfect_combat": {
+            "injected_count": 677,
+            "missed_count": 0,
+            "detected_count": 677,
+            "miss_rate_percentage": 0.0,
+            "detection_rate_percentage": 100.0
+        },
+        "short_match_score": {
+            "injected_count": 722,
+            "missed_count": 0,
+            "detected_count": 722,
+            "miss_rate_percentage": 0.0,
+            "detection_rate_percentage": 100.0
+        },
+        "efficiency_score": {
+            "injected_count": 736,
+            "missed_count": 0,
+            "detected_count": 736,
+            "miss_rate_percentage": 0.0,
+            "detection_rate_percentage": 100.0
+        }
+    },
+    "false_positives_by_detection_source": {
+        "ml": 0,
+        "rules": 0,
+        "both": 0
+    },
+    "average_risk_score_false_negatives": 0.0,
+    "average_risk_score_false_positives": 0.0
+}

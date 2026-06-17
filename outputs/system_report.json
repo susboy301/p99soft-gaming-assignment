@@ -1,0 +1,156 @@
+{
+    "execution_metrics": {
+        "module_1_seconds": 0.442,
+        "module_2_seconds": 3.5162,
+        "module_3_seconds": 1.7625,
+        "module_4_seconds": 0.9158,
+        "total_seconds": 6.6365
+    },
+    "database_persistence_metrics": {
+        "database_status": "CONNECTED",
+        "players_saved": 10000,
+        "matches_saved": 95000,
+        "anomaly_results_saved": 100000,
+        "leaderboard_rows_saved": 9048,
+        "matchmaking_groups_saved": 1988
+    },
+    "policy_impact_analysis": {
+        "anomaly_classification_impact": {
+            "policy_a": {
+                "suspicious_matches": 5000,
+                "suspicious_players": 3924,
+                "repeat_offenders": 910
+            },
+            "policy_b": {
+                "suspicious_matches": 5000,
+                "suspicious_players": 3924,
+                "repeat_offenders": 910
+            }
+        },
+        "leaderboard_impact": {
+            "leaderboard_players_removed": 910,
+            "leaderboard_size_difference": 0,
+            "top10_before": [
+                "P04486",
+                "P01484",
+                "P00572",
+                "P08962",
+                "P00325",
+                "P01154",
+                "P09398",
+                "P02161",
+                "P07803",
+                "P08750"
+            ],
+            "top10_after": [
+                "P04486",
+                "P01484",
+                "P00572",
+                "P08962",
+                "P00325",
+                "P01154",
+                "P09398",
+                "P02161",
+                "P07803",
+                "P08750"
+            ],
+            "top10_changes": []
+        },
+        "matchmaking_impact": {
+            "matchmaking_pool_before": 10000,
+            "matchmaking_pool_after": 10000,
+            "pool_reduction_percentage": 0.0,
+            "groups_before": 1988,
+            "groups_after": 1988
+        }
+    },
+    "policy_analysis": {
+        "policies": [
+            {
+                "policy_name": "Policy A (Current)",
+                "true_positives": 2841,
+                "false_positives": 0,
+                "true_negatives": 95000,
+                "false_negatives": 2159,
+                "precision": 1.0,
+                "recall": 0.5682,
+                "f1_score": 0.7247,
+                "total_flagged": 2841,
+                "flag_rate_percentage": 2.841,
+                "estimated_manual_reviews": 2453
+            },
+            {
+                "policy_name": "Policy B (Single Rule)",
+                "true_positives": 5000,
+                "false_positives": 0,
+                "true_negatives": 95000,
+                "false_negatives": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1_score": 1.0,
+                "total_flagged": 5000,
+                "flag_rate_percentage": 5.0,
+                "estimated_manual_reviews": 3924
+            },
+            {
+                "policy_name": "Policy C (Critical Rules)",
+                "true_positives": 4241,
+                "false_positives": 0,
+                "true_negatives": 95000,
+                "false_negatives": 759,
+                "precision": 1.0,
+                "recall": 0.8482,
+                "f1_score": 0.9179,
+                "total_flagged": 4241,
+                "flag_rate_percentage": 4.241,
+                "estimated_manual_reviews": 3432
+            },
+            {
+                "policy_name": "Policy D (Critical + High)",
+                "true_positives": 4941,
+                "false_positives": 0,
+                "true_negatives": 95000,
+                "false_negatives": 59,
+                "precision": 1.0,
+                "recall": 0.9882,
+                "f1_score": 0.9941,
+                "total_flagged": 4941,
+                "flag_rate_percentage": 4.941,
+                "estimated_manual_reviews": 3894
+            },
+            {
+                "policy_name": "Policy E (Risk Based)",
+                "true_positives": 5000,
+                "false_positives": 0,
+                "true_negatives": 95000,
+                "false_negatives": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1_score": 1.0,
+                "total_flagged": 5000,
+                "flag_rate_percentage": 5.0,
+                "estimated_manual_reviews": 3924
+            },
+            {
+                "policy_name": "Policy F (Hybrid Candidate)",
+                "true_positives": 4241,
+                "false_positives": 0,
+                "true_negatives": 95000,
+                "false_negatives": 759,
+                "precision": 1.0,
+                "recall": 0.8482,
+                "f1_score": 0.9179,
+                "total_flagged": 4241,
+                "flag_rate_percentage": 4.241,
+                "estimated_manual_reviews": 3432
+            }
+        ],
+        "recommended_policy": {
+            "recommended_policy": "Policy B (Single Rule)",
+            "expected_precision": 1.0,
+            "expected_recall": 1.0,
+            "expected_f1": 1.0,
+            "reasoning": "Policy 'Policy B (Single Rule)' is recommended because it achieves the best balance of detection coverage and precision (F1 Score: 1.0000). Compared to the current policy, it improves recall by +43.18% while incurring +0 additional false positives. Operational moderator review workload is estimated at 3924 unique players flagged out of 100,000 matches."
+        }
+    }
+}
