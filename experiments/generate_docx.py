@@ -5,6 +5,94 @@ from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 import os
+import base64
+import requests
+
+# Diagrams Definitions
+DIAGRAM_SYSTEM = """graph TD
+    subgraph "Data Source"
+        RawData["Raw Match Telemetry (CSV)"]
+    end
+
+    subgraph "Analytics Pipeline (Modules 1-4)"
+        M1["Module 1: MatchDataProcessor (Feature Engineering)"]
+        M2["Module 2: AnomalyDetector (Rules + Isolation Forest)"]
+        M3["Module 3: LeaderboardService (Excludes Repeat Cheaters)"]
+        M4["Module 4: MatchmakingService (Fair Skill Partitioning)"]
+    end
+
+    subgraph "Storage Layer"
+        DB[("SQL database (PostgreSQL / SQLite)")]
+    end
+
+    subgraph "Presentation & Verification"
+        StApp["Streamlit Web App (6 Pages)"]
+        ValSuite["Validation Suite (dashboard_validation.py)"]
+    end
+
+    RawData --> M1
+    M1 --> M2
+    M2 --> M3
+    M3 --> M4
+    
+    M1 -.-> DB
+    M2 --> DB
+    M3 --> DB
+    M4 --> DB
+
+    DB --> StApp
+    ValSuite --> StApp
+"""
+
+DIAGRAM_INGESTION = """graph TD
+    Start["Receive raw_data.csv path"] --> Load["Load CSV into Pandas DataFrame"]
+    
+    subgraph "Validations & Cleaning"
+        Load --> NullCheck["Drop empty or null records"]
+        NullCheck --> TypeCheck["Validate column types"]
+    end
+    
+    subgraph "Feature Engineering Formulas"
+        TypeCheck --> KPM["Calculate kills_per_minute"]
+        TypeCheck --> SPM["Calculate score_per_minute"]
+        TypeCheck --> KD["Calculate kd_ratio"]
+        TypeCheck --> SPK["Calculate score_per_kill"]
+        TypeCheck --> EFF["Calculate efficiency_score"]
+    end
+    
+    subgraph "Bucketing & Categorization"
+        KPM --> PB["Calculate ping_bucket"]
+        SPM --> DB["Calculate duration_bucket"]
+    end
+
+    PB --> Output["Return processed_matches.csv"]
+    DB --> Output
+"""
+
+import zlib
+
+def download_mermaid_image(mermaid_code: str, output_path: str) -> bool:
+    """Helper to convert Mermaid code to PNG via Kroki API and save locally."""
+    try:
+        # Kroki expects zlib deflate compression
+        compressed = zlib.compress(mermaid_code.encode("utf-8"), 9)
+        base64_string = base64.urlsafe_b64encode(compressed).decode("utf-8")
+        
+        url = f"https://kroki.io/mermaid/png/{base64_string}"
+        print(f"Fetching diagram image from Kroki: {url}")
+        
+        response = requests.get(url, timeout=15)
+        if response.status_code == 200:
+            with open(output_path, "wb") as f:
+                f.write(response.content)
+            print(f"Diagram successfully saved to: {output_path}")
+            return True
+        else:
+            print(f"Kroki returned status code: {response.status_code}")
+            return False
+    except Exception as e:
+        print(f"Failed to download diagram from Kroki: {e}")
+        return False
 
 def create_document():
     doc = docx.Document()
@@ -121,10 +209,49 @@ def create_document():
         run.font.size = Pt(9.5)
         run.font.color.rgb = COLOR_SECONDARY
         run.italic = True
+        doc.add_paragraph()  # spacer
+
+    def add_code_block(code_text):
+        table = doc.add_table(rows=1, cols=1)
+        table.autofit = False
+        table.columns[0].width = docx.shared.Inches(6.5)
+        cell = table.cell(0, 0)
         
-        # Spacer
-        spacer = doc.add_paragraph()
-        spacer.paragraph_format.space_after = Pt(4)
+        tcPr = cell._tc.get_or_add_tcPr()
+        shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="F8F9F9"/>')
+        tcPr.append(shd)
+        
+        borders = parse_xml(f'''
+            <w:tcBorders {nsdecls("w")}>
+                <w:top w:val="single" w:sz="4" w:space="0" w:color="BDC3C7"/>
+                <w:left w:val="single" w:sz="4" w:space="0" w:color="BDC3C7"/>
+                <w:bottom w:val="single" w:sz="4" w:space="0" w:color="BDC3C7"/>
+                <w:right w:val="single" w:sz="4" w:space="0" w:color="BDC3C7"/>
+            </w:tcBorders>
+        ''')
+        tcPr.append(borders)
+        
+        p = cell.paragraphs[0]
+        p.paragraph_format.left_indent = docx.shared.Inches(0.1)
+        p.paragraph_format.space_before = Pt(4)
+        p.paragraph_format.space_after = Pt(4)
+        
+        run = p.add_run(code_text)
+        run.font.name = 'Courier New'
+        run.font.size = Pt(8.5)
+        run.font.color.rgb = RGBColor(108, 117, 125)
+        doc.add_paragraph()
+
+    # Create outputs folder if missing
+    outputs_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../outputs"))
+    os.makedirs(outputs_dir, exist_ok=True)
+
+    # 1. Prepare images
+    img_sys_path = os.path.join(outputs_dir, "diagram_system.png")
+    img_ing_path = os.path.join(outputs_dir, "diagram_ingestion.png")
+    
+    sys_ok = download_mermaid_image(DIAGRAM_SYSTEM, img_sys_path)
+    ing_ok = download_mermaid_image(DIAGRAM_INGESTION, img_ing_path)
 
     # Document Header
     add_title("GameOps Analytics & Anti-Cheat System")
@@ -179,13 +306,11 @@ def create_document():
         for col_idx, text in enumerate(row_content):
             cell = row.cells[col_idx]
             cell.text = text
-            # Format header row
             if row_idx == 0:
                 for p in cell.paragraphs:
                     for r in p.runs:
                         r.bold = True
                         r.font.color.rgb = RGBColor(255, 255, 255)
-                # Set cell shading
                 shading = parse_xml(f'<w:shd {nsdecls("w")} w:fill="2980B9"/>')
                 cell._tc.get_or_add_tcPr().append(shading)
 
@@ -230,11 +355,42 @@ def create_document():
     add_body("Players inside each pool are sorted and grouped into lobbies of exactly 5.", "• ", bullet=True)
     add_body("Leftover queues are merged with adjacent skill tiers to minimize matchmaking wait times.", "• ", bullet=True)
 
-    # 7. System Architecture & Scale Plan
-    add_heading1("7. System Architecture & Scaling Plan")
+    # 7. System Architecture Diagrams
+    add_heading1("7. System Architecture & Flows")
     add_body(
-        "The GameOps system is structured to scale seamlessly from 2,000 players to 200,000+ players using a standard distributed cloud design:"
+        "Below are the visual architectural flowcharts and the corresponding editable Mermaid editor code blocks."
     )
+
+    # Insert System Architecture
+    add_heading2("A. End-to-End System Topology")
+    if sys_ok:
+        doc.add_picture(img_sys_path, width=docx.shared.Inches(5.8))
+        p_caption = doc.add_paragraph()
+        p_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = p_caption.add_run("Figure 1: End-to-End GameOps Pipeline Data Flow")
+        run.font.size = Pt(9)
+        run.italic = True
+        doc.add_paragraph()
+        
+    add_body("Editable Mermaid Syntax:")
+    add_code_block(DIAGRAM_SYSTEM)
+
+    # Insert Ingestion Flow
+    add_heading2("B. Module 1 Telemetry Ingestion Flow")
+    if ing_ok:
+        doc.add_picture(img_ing_path, width=docx.shared.Inches(4.5))
+        p_caption = doc.add_paragraph()
+        p_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = p_caption.add_run("Figure 2: Ingestion & Feature Engineering Steps")
+        run.font.size = Pt(9)
+        run.italic = True
+        doc.add_paragraph()
+        
+    add_body("Editable Mermaid Syntax:")
+    add_code_block(DIAGRAM_INGESTION)
+
+    # 8. System Scaling Plan
+    add_heading1("8. Scaling Plan (2,000 to 200,000+ Players)")
     add_body(
         "Instead of reading raw telemetry files directly on disk, telemetry events are streamed "
         "to a distributed message queue (e.g., Apache Kafka or AWS Kinesis). Independent containerized workers "
@@ -246,16 +402,21 @@ def create_document():
         "queries, protecting primary databases from read locks."
     )
 
-    # 8. Limitations & Trade-offs
-    add_heading1("8. Technical Limitations & Trade-offs")
+    # 9. Limitations & Trade-offs
+    add_heading1("9. Technical Limitations & Trade-offs")
     add_body("Offline Batch Processing: The anti-cheat ML model requires periodic fitting, meaning cheat profiling runs as a batch job rather than inline blocking.", "• ", bullet=True)
     add_body("Database Lock Risk: Vectorized inserts improve speed but concurrent write connections require careful pool limits.", "• ", bullet=True)
     add_body("Leftover Queue Exclusions: Players in extremely sparse regions may remain unmatched in the leftover queue.", "• ", bullet=True)
 
     # Save to workspace root
     output_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../GameOps_Tech_Brain_Assignment.docx"))
-    doc.save(output_path)
-    print(f"Word Document saved successfully to: {output_path}")
+    try:
+        doc.save(output_path)
+        print(f"Word Document saved successfully with diagrams to: {output_path}")
+    except PermissionError:
+        fallback_path = output_path.replace(".docx", "_v2.docx")
+        print(f"Permission denied on {output_path} (it is probably open in Word). Saving to fallback: {fallback_path}")
+        doc.save(fallback_path)
 
 if __name__ == "__main__":
     create_document()
