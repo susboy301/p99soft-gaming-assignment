@@ -12,7 +12,7 @@ This diagram outlines how the [AnomalyDetector](file:///c:/Users/Mayoo/Downloads
 graph TD
     Input["Input: processed_matches.csv"] --> RE["1. RuleEngine Evaluation"]
     
-    subgraph Rule Engine (Rules 1-7)
+    subgraph "Rule Engine (Rules 1-7)"
         RE --> R1["Rule 1: impossible_score (>50k)"]
         RE --> R2["Rule 2: impossible_kills (>100)"]
         RE --> R3["Rule 3: unrealistic_kill_rate (>15/min)"]
@@ -22,7 +22,7 @@ graph TD
         RE --> R7["Rule 7: efficiency_anomaly (>50k score)"]
     end
     
-    subgraph Machine Learning Outlier Detection
+    subgraph "Machine Learning Outlier Detection"
         Input --> IF["2. Isolation Forest Model"]
         IF --> FitCheck{"Model Trained?"}
         FitCheck -->|No| Train["Fit model on clean/historical data"]
@@ -35,7 +35,7 @@ graph TD
     
     RuleResults & MLResults --> Agg["3. Aggregate Player Risk Profile"]
     
-    subgraph Risk Profile Aggregation
+    subgraph "Risk Profile Aggregation"
         Agg --> RiskScore["Compute average & max risk scores"]
         Agg --> OffenderCheck{"Suspicious match rate > 20% OR Max risk >= 80?"}
         OffenderCheck -->|Yes| Offender["Mark repeat_offender = 1"]
@@ -58,7 +58,7 @@ graph TD
     Clean["clean_matches.csv"] --> Agg["Aggregate Player Matches"]
     Risk["player_risk.csv"] --> FilterOffenders{"Filter out repeat_offender == 1?"}
     
-    subgraph Player Stats Aggregation
+    subgraph "Player Stats Aggregation"
         Agg --> TotalScore["Sum total_score"]
         Agg --> MatchCount["Count matches_played"]
         Agg --> Averages["Compute avg_score, avg_kills, avg_deaths, avg_ping"]
@@ -88,20 +88,20 @@ graph TD
     Input["player_stats.csv"] --> Filter{"Exclude Banned & Low Match Players"}
     Filter --> Partition["1. Group by Region & Skill Tier"]
     
-    subgraph Region & Tier Bucketing
+    subgraph "Region & Tier Bucketing"
         Partition --> SEA["SEA Bucket"]
         Partition --> India["India Bucket"]
         Partition --> Europe["Europe Bucket"]
     end
     
-    subgraph Skill Tier Calculation
+    subgraph "Skill Tier Calculation"
         SEA & India & Europe --> Tiering["Assign Skill Tier (Bronze, Silver, Gold, Platinum, Diamond)"]
     end
     
     Tiering --> Sort["2. Sort Players by Leaderboard Score"]
     Sort --> Chunk["3. Group into Chunks of 5 Players"]
     
-    subgraph Group Output Creation
+    subgraph "Group Output Creation"
         Chunk --> GroupSuccess{"Full group of 5 created?"}
         GroupSuccess -->|Yes| CreateGroup["Form Match Group<br>Compute Avg Skill, Avg Ping, Group Skill Variance"]
         GroupSuccess -->|No: leftover| Remerge{"Attempt merging with adjacent tier?"}

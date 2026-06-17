@@ -10,22 +10,22 @@ This diagram illustrates how telemetry data flows from raw files/pipelines, thro
 
 ```mermaid
 graph TD
-    subgraph Data Source
+    subgraph "Data Source"
         RawData["Raw Match Telemetry (CSV)"]
     end
 
-    subgraph Analytics Pipeline (Modules 1-4)
+    subgraph "Analytics Pipeline (Modules 1-4)"
         M1["Module 1: MatchDataProcessor<br>(Feature Engineering)"]
         M2["Module 2: AnomalyDetector<br>(Rules + Isolation Forest)"]
         M3["Module 3: LeaderboardService<br>(Excludes Repeat Cheaters)"]
         M4["Module 4: MatchmakingService<br>(Fair Skill Partitioning)"]
     end
 
-    subgraph Storage Layer
+    subgraph "Storage Layer"
         DB[("SQL database (PostgreSQL / SQLite)")]
     end
 
-    subgraph Presentation & Verification
+    subgraph "Presentation & Verification"
         StApp["Streamlit Web App (6 Pages)"]
         ValSuite["Validation Suite<br>(dashboard_validation.py)"]
     end
@@ -58,12 +58,12 @@ This diagram details the data ingestion flow within [MatchDataProcessor](file://
 graph TD
     Start["Receive raw_data.csv path"] --> Load["Load CSV into Pandas DataFrame"]
     
-    subgraph Validations & Cleaning
+    subgraph "Validations & Cleaning"
         Load --> NullCheck["Drop empty or null records"]
         NullCheck --> TypeCheck["Validate column types<br>(score, kills, deaths, duration)"]
     end
     
-    subgraph Feature Engineering Formulas
+    subgraph "Feature Engineering Formulas"
         TypeCheck --> KPM["Calculate kills_per_minute<br>(kills / (duration/60))"]
         TypeCheck --> SPM["Calculate score_per_minute<br>(score / (duration/60))"]
         TypeCheck --> KD["Calculate kd_ratio<br>(kills / max(deaths, 1))"]
@@ -71,7 +71,7 @@ graph TD
         TypeCheck --> EFF["Calculate efficiency_score<br>(score*0.5 + kills*30 - deaths*10)"]
     end
     
-    subgraph Bucketing & Categorization
+    subgraph "Bucketing & Categorization"
         KPM --> PB["Calculate ping_bucket<br>(Low/Medium/High)"]
         SPM --> DB["Calculate duration_bucket<br>(Short/Medium/Long)"]
     end
