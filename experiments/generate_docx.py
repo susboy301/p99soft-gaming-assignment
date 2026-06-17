@@ -392,14 +392,40 @@ def create_document():
     # 8. System Scaling Plan
     add_heading1("8. Scaling Plan (2,000 to 200,000+ Players)")
     add_body(
-        "Instead of reading raw telemetry files directly on disk, telemetry events are streamed "
-        "to a distributed message queue (e.g., Apache Kafka or AWS Kinesis). Independent containerized workers "
-        "consume match logs, run feature engineering, evaluate anti-cheat rules, and publish to database tables."
+        "To scale the GameOps system from 2,000 to 200,000+ concurrent players, we will implement the following production architecture:"
+    )
+    add_heading2("A. Ingestion & Stream Processing (FastAPI + Apache Kafka)")
+    add_body(
+        "Ingestion Endpoints: We will replace file-based CSV ingestion with a stateless FastAPI web service running inside Docker containers on AWS ECS (Elastic Container Service) with Auto Scaling. Incoming telemetry will be pushed as JSON payloads.",
+        "1. ", bullet=True
     )
     add_body(
-        "To scale queries, a write-heavy database cluster is deployed using PostgreSQL (with Citus or Aurora for scaling). "
-        "A Redis cache tier sits in front of the database to serve dashboard visual charts and read-heavy leaderboard "
-        "queries, protecting primary databases from read locks."
+        "Message Broker: FastAPI will publish events directly to an Apache Kafka topic named 'gameops.telemetry.raw'. We will partition this topic by 'region' to allow concurrent processing.",
+        "2. ", bullet=True
+    )
+    add_body(
+        "Stream Processing Workers: Independent python workers running the Faust stream processing library will consume from Kafka, execute Module 1 (Feature Engineering) and Module 2 (Anti-Cheat Rules) in memory, and publish clean events to 'gameops.telemetry.clean'.",
+        "3. ", bullet=True
+    )
+    
+    add_heading2("B. High-Throughput Storage & Caching (PostgreSQL + PgBouncer + Redis)")
+    add_body(
+        "Relational Storage: We will migrate the backend from SQLite to AWS Aurora PostgreSQL Serverless. To manage database connection spikes from 10,000+ client nodes, we will deploy PgBouncer as a connection proxy in front of PostgreSQL.",
+        "1. ", bullet=True
+    )
+    add_body(
+        "Real-Time Leaderboards: Leaderboards will not query PostgreSQL. We will store standings in a Redis Cluster using Redis Sorted Sets (ZSET). Redis ZSETs keep entries sorted automatically in O(log N) time complexity. Adding a score or fetching the top 100 players takes under 5 milliseconds.",
+        "2. ", bullet=True
+    )
+    add_body(
+        "Live Matchmaking Lobbies: The matchmaking queue will be managed using Redis Lists as FIFO queues (e.g. 'matchmaking:queue:SEA:Gold'). A background matchmaking daemon will run RPOP commands to extract players in chunks of 5 and form lobbies instantly, bypassing slow database queries.",
+        "3. ", bullet=True
+    )
+
+    add_heading2("C. Observability & Monitoring")
+    add_body(
+        "Metrics & Logs: We will configure Prometheus to scrape pipeline metrics (lag, queue sizes) and render them on Grafana dashboards. The ELK Stack (Elasticsearch, Logstash, Kibana) will aggregate and index logs for real-time trace searches.",
+        "1. ", bullet=True
     )
 
     # 9. Limitations & Trade-offs
